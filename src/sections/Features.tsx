@@ -35,7 +35,7 @@ const Features = () => {
   return (
     <section ref={sectionRef} className="relative">
       <div className="relative lg:overflow-hidden">
-        <video src="/videos/game.mp4" loop muted playsInline />
+        <video src="/videos/game.mp4" loop muted autoPlay playsInline />
 
         {/* MASK IMAGE TARGETED BY GSAP */}
         <div ref={maskRef} className="absolute h-full top-0 lg:-top-20 xl:top-0">
