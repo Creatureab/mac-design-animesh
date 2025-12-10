@@ -1,3 +1,4 @@
+"use client";
 const Hero = () => {
   return (
     <section className="relative w-full h-fit lg:h-[80vh] flex flex-col items-center mt-40 lg:mt-20 2xl:mt-[7vh] justify-center">

@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { useRef } from "react";
 import { useMediaQuery } from "react-responsive";
 import { useGSAP } from "@gsap/react";
@@ -15,6 +15,9 @@ const Features = () => {
 
   useGSAP(() => {
     if (!isTablet) {
+      // Set initial state
+      gsap.set(maskRef.current, { scale: 5, opacity: 0 });
+
       gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -26,28 +29,36 @@ const Features = () => {
       }).to(maskRef.current, {
         scale: 1,
         opacity: 1,
-        ease: "none",
+        ease: "power1.inOut",
         duration: 1,
       });
     }
   }, [isTablet]);
 
   return (
-    <section ref={sectionRef} className="relative">
-      <div className="relative lg:overflow-hidden">
-        <video src="/videos/game.mp4" loop muted autoPlay playsInline />
+    <section ref={sectionRef} className="relative min-h-dvh overflow-hidden">
+      <div className="relative h-dvh w-full">
+        <video
+          src="/videos/game.mp4"
+          className="h-full w-full object-cover"
+          loop
+          muted
+          autoPlay
+          playsInline
+        />
 
         {/* MASK IMAGE TARGETED BY GSAP */}
-        <div ref={maskRef} className="absolute h-full top-0 lg:-top-20 xl:top-0">
+        <div ref={maskRef} className="absolute inset-0 z-10 flex-center">
           <img
             src="/mask-logo.svg"
-            className="h-full scale-150 lg:scale-100"
+            className="h-auto w-1/2 lg:w-1/4"
+            alt="mask"
           />
         </div>
       </div>
 
-      <div className="relative z-10 my-5 lg:-mt-40 bg-black font-semibold text-xl text-dark-100">
-        <div className="container mx-auto px-5 pb-20 2xl:px-0 flex flex-col lg:flex-row justify-center gap-20">
+      <div className="relative z-10 bg-black font-semibold text-xl text-white pb-20">
+        <div className="container mx-auto px-5 lg:-mt-32 2xl:px-0 flex flex-col lg:flex-row justify-center gap-20">
 
           {/* LEFT CONTENT */}
           <div className="lg:max-w-md">

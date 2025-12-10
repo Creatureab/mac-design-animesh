@@ -16,7 +16,7 @@ const SCALE_LARGE_MOBILE = 0.05;
 const fadeMeshs = (group: THREE.Group | null, opacity: number) => {
     if (!group) return;
 
-    group.traverse((child) => {
+    group.traverse((child: any) => {
         if ((child as THREE.Mesh).isMesh) {
             const mesh = child as THREE.Mesh;
             if (mesh.material) {
