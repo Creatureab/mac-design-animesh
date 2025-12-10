@@ -1,3 +1,4 @@
+"use client";
 import { navLinks } from "../constents";
 
 const Header = () => {
